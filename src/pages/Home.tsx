@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { ArrowRight, CheckCircle2, Star, Quote } from 'lucide-react'
-import HeroVisual from '../components/HeroVisual'
+import { ArrowRight, CheckCircle2, Star, Quote, PhoneCall } from 'lucide-react'
 import CTASection from '../components/CTASection'
 import Reveal from '../components/ui/Reveal'
 import SectionHeading from '../components/ui/SectionHeading'
@@ -13,6 +12,8 @@ import {
   industries,
   testimonials,
   techStacks,
+  images,
+  company,
 } from '../data/content'
 
 const heroBullets = ['Data engineering & analytics', 'AI / ML in production', 'Cloud, DevOps & talent']
@@ -31,26 +32,32 @@ export default function Home() {
   return (
     <>
       {/* ===================== HERO ===================== */}
-      <section className="relative overflow-hidden pb-16 pt-28 md:pb-24 md:pt-36">
-        <div className="bg-grid absolute inset-0 mask-fade-b" aria-hidden="true" />
-        <div
-          className="absolute -left-32 -top-32 h-[32rem] w-[32rem] rounded-full bg-brand-200/40 blur-3xl"
-          aria-hidden="true"
+      <section className="relative isolate overflow-hidden">
+        <img
+          src={images.boardroom}
+          alt="Senior consultants and clients in a strategy meeting"
+          className="absolute inset-0 h-full w-full object-cover object-center"
+          fetchPriority="high"
         />
         <div
-          className="absolute -right-24 top-24 h-96 w-96 rounded-full bg-accent-400/15 blur-3xl"
+          className="absolute inset-0 bg-gradient-to-r from-ink-950 via-ink-950/92 to-ink-950/55"
+          aria-hidden="true"
+        />
+        <div className="bg-grid-dark absolute inset-0 opacity-30" aria-hidden="true" />
+        <div
+          className="absolute -left-32 -top-32 h-[32rem] w-[32rem] rounded-full bg-brand-700/30 blur-3xl"
           aria-hidden="true"
         />
 
-        <div className="container-x relative grid items-center gap-14 lg:grid-cols-[1.05fr_1fr]">
-          <div>
+        <div className="container-x relative pb-28 pt-36 md:pb-40 md:pt-44">
+          <div className="max-w-2xl text-white">
             <motion.span
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
-              className="eyebrow"
+              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-brand-100 backdrop-blur"
             >
-              <Star className="h-3.5 w-3.5 fill-brand-500 text-brand-500" />
+              <Star className="h-3.5 w-3.5 fill-brand-300 text-brand-300" />
               Data · AI · Cloud Consulting & Talent
             </motion.span>
 
@@ -58,32 +65,17 @@ export default function Home() {
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.05 }}
-              className="mt-6 text-4xl font-extrabold leading-[1.06] sm:text-5xl md:text-6xl"
+              className="mt-6 text-4xl font-extrabold leading-[1.06] text-white sm:text-5xl md:text-6xl"
             >
               Turn your data into a{' '}
-              <span className="relative whitespace-nowrap text-brand-600">
-                competitive edge
-                <svg
-                  className="absolute -bottom-2 left-0 w-full text-brand-300"
-                  viewBox="0 0 300 12"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M2 9C60 3 120 3 180 6C220 8 260 5 298 3"
-                    stroke="currentColor"
-                    strokeWidth="3"
-                    strokeLinecap="round"
-                  />
-                </svg>
-              </span>
+              <span className="text-brand-300">competitive edge</span>
             </motion.h1>
 
             <motion.p
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.12 }}
-              className="mt-6 max-w-xl text-lg leading-relaxed text-ink-500"
+              className="mt-6 max-w-xl text-lg leading-relaxed text-ink-200"
             >
               Stellar Data Solutions helps U.S. enterprises engineer modern data platforms, ship AI
               and cloud solutions, and hire the experts to run them — combining senior consulting
@@ -97,8 +89,8 @@ export default function Home() {
               className="mt-7 flex flex-wrap gap-x-6 gap-y-2"
             >
               {heroBullets.map((b) => (
-                <li key={b} className="inline-flex items-center gap-2 text-sm font-medium text-ink-700">
-                  <CheckCircle2 className="h-4.5 w-4.5 text-brand-600" />
+                <li key={b} className="inline-flex items-center gap-2 text-sm font-medium text-ink-100">
+                  <CheckCircle2 className="h-4.5 w-4.5 text-brand-300" />
                   {b}
                 </li>
               ))}
@@ -114,19 +106,81 @@ export default function Home() {
                 Book a free consultation
                 <ArrowRight className="h-4 w-4" />
               </Link>
-              <Link to="/services" className="btn-ghost">
-                Explore our services
-              </Link>
+              <a href={`tel:${company.phone.replace(/[^+\d]/g, '')}`} className="btn border border-white/30 bg-white/5 text-white backdrop-blur hover:bg-white/15">
+                <PhoneCall className="h-4 w-4" />
+                {company.phone}
+              </a>
             </motion.div>
           </div>
+        </div>
+      </section>
 
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-          >
-            <HeroVisual />
-          </motion.div>
+      {/* ===================== STATS (overlapping strip) ===================== */}
+      <section className="container-x relative z-10 -mt-16 md:-mt-20">
+        <div className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-ink-100 bg-ink-100 shadow-[var(--shadow-card)] lg:grid-cols-4">
+          {stats.map((s, i) => (
+            <Reveal key={s.label} delay={i * 0.08}>
+              <div className="h-full bg-white p-6 text-center md:p-8">
+                <div className="font-display text-3xl font-extrabold text-brand-600 md:text-4xl">
+                  {s.value}
+                </div>
+                <div className="mt-2 text-sm text-ink-500">{s.label}</div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* ===================== WELCOME / INTRO ===================== */}
+      <section className="container-x py-20 md:py-28">
+        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+          <Reveal>
+            <div className="relative">
+              <div className="overflow-hidden rounded-3xl border border-ink-100 shadow-[var(--shadow-card)]">
+                <img
+                  src={images.collaborate}
+                  alt="Stellar consultants collaborating with a client team"
+                  className="h-full w-full object-cover"
+                  loading="lazy"
+                />
+              </div>
+              <div className="absolute -bottom-6 -right-4 hidden rounded-2xl border border-ink-100 bg-white px-6 py-5 shadow-[var(--shadow-glow)] sm:block">
+                <div className="font-display text-3xl font-extrabold text-brand-600">15+ yrs</div>
+                <div className="mt-1 text-xs font-medium uppercase tracking-wide text-ink-400">
+                  Delivering data programs
+                </div>
+              </div>
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.1}>
+            <div>
+              <span className="eyebrow">Who we are</span>
+              <h2 className="mt-5 text-3xl font-bold sm:text-4xl">
+                A senior partner for your most important data work
+              </h2>
+              <div className="mt-6 space-y-4 text-lg leading-relaxed text-ink-500">
+                <p>
+                  Since {company.founded}, Stellar Data Solutions has helped U.S. enterprises modernize
+                  their data, cloud, and AI capabilities — and staff them with the right people. We
+                  bring the rigor of a top consultancy with the speed of a specialist team.
+                </p>
+                <p>
+                  From the first architecture diagram to the engineers who keep it running, you work
+                  with senior practitioners who leave your team stronger than they found it.
+                </p>
+              </div>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                <Link to="/about" className="btn-primary">
+                  About our firm
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+                <Link to="/services" className="btn-ghost">
+                  Explore our services
+                </Link>
+              </div>
+            </div>
+          </Reveal>
         </div>
       </section>
 
@@ -148,22 +202,6 @@ export default function Home() {
               ))}
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* ===================== STATS ===================== */}
-      <section className="container-x py-16 md:py-20">
-        <div className="grid grid-cols-2 gap-6 lg:grid-cols-4">
-          {stats.map((s, i) => (
-            <Reveal key={s.label} delay={i * 0.08}>
-              <div className="rounded-2xl border border-ink-100 bg-white p-6 text-center shadow-[var(--shadow-card)]">
-                <div className="font-display text-3xl font-extrabold text-brand-600 md:text-4xl">
-                  {s.value}
-                </div>
-                <div className="mt-2 text-sm text-ink-500">{s.label}</div>
-              </div>
-            </Reveal>
-          ))}
         </div>
       </section>
 
@@ -247,6 +285,60 @@ export default function Home() {
               </div>
             </Reveal>
           ))}
+        </div>
+      </section>
+
+      {/* ===================== FEATURE BAND ===================== */}
+      <section className="relative overflow-hidden bg-brand-700 py-20 text-white md:py-28">
+        <img
+          src={images.analytics}
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 h-full w-full object-cover"
+          loading="lazy"
+        />
+        <div
+          className="absolute inset-0 bg-gradient-to-r from-ink-950/95 via-ink-950/85 to-brand-900/70"
+          aria-hidden="true"
+        />
+        <div className="container-x relative grid items-center gap-12 lg:grid-cols-2">
+          <Reveal>
+            <div>
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-brand-100 backdrop-blur">
+                From data to decisions
+              </span>
+              <h2 className="mt-5 text-3xl font-bold text-white sm:text-4xl md:text-[2.6rem] md:leading-[1.1]">
+                Insight your leaders can act on with confidence
+              </h2>
+              <p className="mt-5 text-lg leading-relaxed text-brand-100/90">
+                We standardize the numbers, surface them where work happens, and put the models and
+                dashboards behind every important decision — so your teams debate the strategy, not
+                the data.
+              </p>
+              <Link to="/services" className="btn-white mt-8">
+                See how we deliver
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <div className="grid grid-cols-2 gap-4">
+              {[
+                { v: '1.4M/s', k: 'Events processed' },
+                { v: '99.98%', k: 'Platform uptime' },
+                { v: '48 hrs', k: 'To a screened shortlist' },
+                { v: '38%', k: 'Faster time-to-decision' },
+              ].map((s) => (
+                <div
+                  key={s.k}
+                  className="rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur"
+                >
+                  <div className="font-display text-3xl font-extrabold text-white">{s.v}</div>
+                  <div className="mt-1.5 text-sm text-brand-100/80">{s.k}</div>
+                </div>
+              ))}
+            </div>
+          </Reveal>
         </div>
       </section>
 

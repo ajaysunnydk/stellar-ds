@@ -26,6 +26,20 @@ export const company = {
   legal: 'Stellar Data Solutions, LLC',
 }
 
+/** Professional photography used across the site. */
+export const images = {
+  /** Senior leadership boardroom meeting — hero & executive context. */
+  boardroom: '/images/13.jpg',
+  /** Team collaborating over a laptop — culture & delivery. */
+  collaborate: '/images/11.jpg',
+  /** Reviewing dashboards and reports — analytics & data. */
+  analytics: '/images/15.jpg',
+  /** Handshake / partnership at the table — trust & engagement. */
+  handshake: '/images/14.jpg',
+  /** Analysts at work — operations & industries. */
+  operations: '/images/12.jpg',
+}
+
 export const stats: { value: string; label: string }[] = [
   { value: '15+', label: 'Years delivering data & cloud programs' },
   { value: '48 hrs', label: 'Average time to a screened shortlist' },

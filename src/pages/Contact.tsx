@@ -2,7 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { Mail, Phone, MapPin, Clock, CheckCircle2, Send } from 'lucide-react'
 import PageHeader from '../components/PageHeader'
 import Reveal from '../components/ui/Reveal'
-import { company, services } from '../data/content'
+import { company, services, images } from '../data/content'
 
 export default function Contact() {
   const [sent, setSent] = useState(false)
@@ -41,6 +41,7 @@ export default function Contact() {
     <>
       <PageHeader
         breadcrumb="Contact"
+        image={images.collaborate}
         eyebrow="Let's talk"
         title={
           <>

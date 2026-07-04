@@ -4,13 +4,14 @@ import PageHeader from '../components/PageHeader'
 import CTASection from '../components/CTASection'
 import Reveal from '../components/ui/Reveal'
 import SectionHeading from '../components/ui/SectionHeading'
-import { services, process } from '../data/content'
+import { services, process, images } from '../data/content'
 
 export default function Services() {
   return (
     <>
       <PageHeader
         breadcrumb="Services"
+        image={images.analytics}
         eyebrow="Capabilities"
         title={
           <>

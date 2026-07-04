@@ -29,10 +29,10 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+      className={`fixed inset-x-0 top-0 z-50 border-b transition-all duration-300 ${
         scrolled
-          ? 'border-b border-ink-100 bg-white/85 backdrop-blur-lg supports-[backdrop-filter]:bg-white/70'
-          : 'border-b border-transparent bg-transparent'
+          ? 'border-ink-100 bg-white/90 shadow-[0_4px_20px_-12px_rgba(16,24,40,0.25)] backdrop-blur-lg supports-[backdrop-filter]:bg-white/80'
+          : 'border-ink-100/70 bg-white'
       }`}
     >
       <nav className="container-x flex h-18 items-center justify-between py-3" aria-label="Primary">

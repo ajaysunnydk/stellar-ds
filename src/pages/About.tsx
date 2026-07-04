@@ -3,7 +3,7 @@ import PageHeader from '../components/PageHeader'
 import CTASection from '../components/CTASection'
 import Reveal from '../components/ui/Reveal'
 import SectionHeading from '../components/ui/SectionHeading'
-import { stats, values, company } from '../data/content'
+import { stats, values, company, images } from '../data/content'
 
 const pillars = [
   {
@@ -35,6 +35,7 @@ export default function About() {
     <>
       <PageHeader
         breadcrumb="About"
+        image={images.boardroom}
         eyebrow="Who we are"
         title={
           <>
@@ -70,18 +71,28 @@ export default function About() {
           </Reveal>
 
           <Reveal delay={0.1}>
-            <div className="grid grid-cols-2 gap-5">
-              {stats.map((s) => (
-                <div
-                  key={s.label}
-                  className="rounded-2xl border border-ink-100 bg-gradient-to-br from-ink-50/70 to-white p-6 shadow-[var(--shadow-card)]"
-                >
-                  <div className="font-display text-3xl font-extrabold text-brand-600">
-                    {s.value}
+            <div className="space-y-5">
+              <div className="overflow-hidden rounded-3xl border border-ink-100 shadow-[var(--shadow-card)]">
+                <img
+                  src={images.handshake}
+                  alt="A Stellar consultant shaking hands with a client at the table"
+                  className="h-full w-full object-cover"
+                  loading="lazy"
+                />
+              </div>
+              <div className="grid grid-cols-2 gap-5">
+                {stats.map((s) => (
+                  <div
+                    key={s.label}
+                    className="rounded-2xl border border-ink-100 bg-gradient-to-br from-ink-50/70 to-white p-6 shadow-[var(--shadow-card)]"
+                  >
+                    <div className="font-display text-3xl font-extrabold text-brand-600">
+                      {s.value}
+                    </div>
+                    <div className="mt-1.5 text-sm text-ink-500">{s.label}</div>
                   </div>
-                  <div className="mt-1.5 text-sm text-ink-500">{s.label}</div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
           </Reveal>
         </div>

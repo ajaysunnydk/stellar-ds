@@ -4,7 +4,7 @@ import PageHeader from '../components/PageHeader'
 import CTASection from '../components/CTASection'
 import Reveal from '../components/ui/Reveal'
 import SectionHeading from '../components/ui/SectionHeading'
-import { industries } from '../data/content'
+import { industries, images } from '../data/content'
 
 const outcomes = [
   'Single source of truth across siloed systems',
@@ -18,6 +18,7 @@ export default function Industries() {
     <>
       <PageHeader
         breadcrumb="Industries"
+        image={images.operations}
         eyebrow="Sectors we serve"
         title={
           <>

@@ -27,3 +27,6 @@ dist-ssr
 .env
 .env.*
 !.env.example
+
+# Source image originals (optimized copies live in public/images)
+/images

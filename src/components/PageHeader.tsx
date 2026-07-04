@@ -8,14 +8,30 @@ export default function PageHeader({
   title,
   description,
   breadcrumb,
+  image,
 }: {
   eyebrow: string
   title: ReactNode
   description: string
   breadcrumb: string
+  image?: string
 }) {
   return (
     <section className="relative overflow-hidden bg-ink-950 pb-16 pt-32 text-white md:pb-20 md:pt-40">
+      {image && (
+        <>
+          <img
+            src={image}
+            alt=""
+            aria-hidden="true"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+          <div
+            className="absolute inset-0 bg-gradient-to-r from-ink-950 via-ink-950/95 to-ink-950/70"
+            aria-hidden="true"
+          />
+        </>
+      )}
       <div className="bg-grid-dark absolute inset-0 opacity-40 mask-fade-b" aria-hidden="true" />
       <div
         className="absolute -left-20 -top-10 h-80 w-80 rounded-full bg-brand-600/40 blur-3xl"

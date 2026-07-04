@@ -1,12 +1,24 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight, PhoneCall } from 'lucide-react'
 import Reveal from './ui/Reveal'
+import { images } from '../data/content'
 
 export default function CTASection() {
   return (
     <section className="container-x py-20 md:py-28">
       <Reveal>
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-700 via-brand-600 to-brand-800 px-7 py-14 text-center shadow-[var(--shadow-glow)] sm:px-12 md:py-20">
+        <div className="relative overflow-hidden rounded-3xl px-7 py-14 text-center shadow-[var(--shadow-glow)] sm:px-12 md:py-20">
+          <img
+            src={images.handshake}
+            alt=""
+            aria-hidden="true"
+            className="absolute inset-0 h-full w-full object-cover"
+            loading="lazy"
+          />
+          <div
+            className="absolute inset-0 bg-gradient-to-br from-brand-800/95 via-brand-700/92 to-brand-900/95"
+            aria-hidden="true"
+          />
           <div className="bg-grid-dark absolute inset-0 opacity-50 mask-fade-b" aria-hidden="true" />
           <div
             className="absolute -right-16 -top-16 h-64 w-64 rounded-full bg-accent-400/20 blur-3xl"
